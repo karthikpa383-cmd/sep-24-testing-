@@ -756,16 +756,35 @@
 								</div>
 							</div>
 						</div>
-						<div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-							<div class="image propg-ban-vid">
-								
-								<iframe width="764" height="404" src="https://www.youtube.com/embed/xwzaq_cmk_8?si=F3Kd-Xuh_VUex5t6" title="Xponent Overview Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-										referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-								</iframe>
+                  <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+    <div class="image propg-ban-vid">
 
+        <div class="yt-facade" data-video-id="xwzaq_cmk_8">
 
-							</div>
-						</div>
+            <img
+                class="yt-thumbnail"
+                src="https://i.ytimg.com/vi/xwzaq_cmk_8/hqdefault.jpg"
+                alt="Xponent Overview Video"
+                width="764"
+                height="404"
+                loading="eager"
+            >
+
+            <button
+                class="yt-play"
+                type="button"
+                aria-label="Play Xponent Overview Video"
+            >
+                <svg width="68" height="48" viewBox="0 0 68 48">
+                    <rect width="68" height="48" rx="12" fill="#FF0000"/>
+                    <path d="M27 14L45 24L27 34Z" fill="#FFFFFF"/>
+                </svg>
+            </button>
+
+        </div>
+
+    </div>
+</div>
 					</div>
 				</div>
 			</section>
@@ -792,6 +811,58 @@
 						width: 42rem;
 					 
 					}
+
+
+               /* YouTube Click-to-Load */
+
+                    .propg-ban-vid .yt-facade {
+                        position: relative;
+                        width: 100%;
+                        max-width: 764px;
+                        aspect-ratio: 764 / 404;
+                        overflow: hidden;
+                        background: #000;
+                    }
+
+                    .propg-ban-vid .yt-thumbnail {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+
+                    .propg-ban-vid .yt-play {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: transparent !important;
+                        border: none !important;
+                        padding: 0 !important;
+                        cursor: pointer;
+                        z-index: 2;
+                        transition: transform 0.3s ease;
+                    }
+
+                    .propg-ban-vid .yt-play:hover {
+                        transform: translate(-50%, -50%) scale(1.1);
+                    }
+
+                    .propg-ban-vid .yt-facade iframe {
+                        position: absolute;
+                        inset: 0;
+                        width: 100% !important;
+                        height: 100% !important;
+                        border: 0;
+                        display: block;
+                    }
+
+                    @media (max-width: 767px) {
+                        .propg-ban-vid .yt-facade {
+                            width: 100%;
+                            max-width: 100%;
+                        }
+                    }
 
 					@media (max-width:991px) {
 						.xpo1 img {
@@ -2635,6 +2706,9 @@ lifecycle, class fit, exposure analysis, and underwriting documentation.
 		font-size: 2.2rem !important;
 		text-align: center;
 	}
+	.banner-section .container .row{
+		width:100vw !important;
+	}
 	@media (max-width: 1024px){
 		.Xponent-Way.Capabilities .para-wholesale p {
 			width: 80%;
@@ -2720,4 +2794,43 @@ lifecycle, class fit, exposure analysis, and underwriting documentation.
 	//}, 2000); // Delay of 2 seconds
 	
 	
+</script>
+<script>
+document.addEventListener("click", function (e) {
+
+    const playButton = e.target.closest(".yt-play");
+
+    if (!playButton) return;
+
+    const container = playButton.closest(".yt-facade");
+
+    if (!container) return;
+
+    const videoId = container.dataset.videoId;
+
+    if (!videoId) return;
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&playsinline=1`;
+
+    iframe.title = "Xponent Overview Video";
+
+    iframe.setAttribute(
+        "allow",
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    );
+
+    iframe.setAttribute(
+        "referrerpolicy",
+        "strict-origin-when-cross-origin"
+    );
+
+    iframe.setAttribute("allowfullscreen", "");
+
+    container.replaceChildren(iframe);
+
+    container.classList.add("is-playing");
+
+});
 </script>
